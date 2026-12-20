@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Security — RiskGrid for Jira Cloud</title><link rel="icon" type="image/png" href="logo.png"/><link rel="stylesheet" href="styles.css"/></head><body>
+<header><div class="container nav"><a class="brand" href="index.html"><img class="brand-mark" src="logo.png" alt="RiskGrid"/> RiskGrid</a><nav><a href="index.html">Overview</a><a href="docs.html">Docs</a><a class="active" href="security.html">Security</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="support.html">Support</a></nav></div></header>
+<main class="container">
+<h1>Security Statement</h1><p class="meta">Effective date: December 20, 2026 · Vendor: SMHGL · Platform: Atlassian Forge</p>
+<div class="callout callout-green"><strong>Runs on Atlassian Eligible:</strong> RiskGrid operates with <strong>zero external egress</strong>. All compute, storage, and Jira API calls remain strictly inside Atlassian Cloud.</div>
+<table><thead><tr><th>Control</th><th>RiskGrid Implementation</th></tr></thead><tbody>
+<tr><td>Hosting Runtime</td><td>Atlassian Forge (<code>nodejs24.x</code>, <code>arm64</code>)</td></tr>
+<tr><td>External Egress</td><td><strong>None</strong> (<code>permissions.external</code> omitted &amp; CI-enforced)</td></tr>
+<tr><td>Jira API Identity</td><td>Strictly <code>.asUser()</code> — zero <code>.asApp()</code> calls</td></tr>
+<tr><td>Scopes</td><td><code>read:jira-work</code>, <code>storage:app</code></td></tr>
+<tr><td>Content Security Policy</td><td>Strict default Forge CSP (<code>style-src 'self'</code>, <code>script-src 'self'</code>, zero <code>unsafe-inline</code>)</td></tr>
+<tr><td>Storage</td><td>Tenant-isolated Forge KVS (<code>@forge/kvs</code>) keyed per issue</td></tr>
+<tr><td>Backend Logging</td><td>Zero <code>console.*</code> statements in resolver source</td></tr>
+</tbody></table>
+<p>Report security concerns to <a href="mailto:jordanstampfli@gmail.com">jordanstampfli@gmail.com</a>. We acknowledge reports within 2 business days.</p>
+</main>
+<footer><div class="container footer-inner"><span>© 2026 SMHGL · RiskGrid for Jira Cloud</span><span><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="security.html">Security</a> · <a href="support.html">Support</a></span></div></footer>
+</body></html>
